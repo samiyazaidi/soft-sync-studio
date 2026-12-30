@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Studio favicon: an S made of pixel code brackets">
+  <title>Studio favicon</title>
+  <desc>An S built from pixel code brackets: a less-than sign on top and a greater-than sign below.</desc>
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061628"/><stop offset="1" stop-color="#1a3b5f"/></linearGradient></defs>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#tile)"/>
+    <rect x="316" y="106" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="346" y="106" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="256" y="136" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="286" y="136" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="196" y="166" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="226" y="166" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="136" y="196" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="166" y="196" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="196" y="226" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="226" y="226" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="256" y="256" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="286" y="256" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="316" y="286" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="346" y="286" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="256" y="316" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="286" y="316" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="196" y="346" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="226" y="346" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="136" y="376" width="26" height="26" rx="4" fill="#e9eef2"/>
+  <rect x="166" y="376" width="26" height="26" rx="4" fill="#e9eef2"/>
+</svg>

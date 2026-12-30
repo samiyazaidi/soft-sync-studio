@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Calligraphic S made of brackets, connected">
+  <title>Calligraphic S made of brackets, connected</title>
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061628"/><stop offset="1" stop-color="#1a3b5f"/></linearGradient></defs>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#tile)"/>
+  <g transform="scale(5.12)" fill="#e9eef2">
+    <path d="M68 22 L32 37" fill="none" stroke="#e9eef2" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M68 63 L32 78" fill="none" stroke="#e9eef2" stroke-width="4.4" stroke-linecap="round"/>
+    <polygon points="24,41 60,67 76,59 40,33" stroke="#e9eef2" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="68" cy="22" r="4.6"/>
+    <circle cx="32" cy="78" r="4.6"/>
+  </g>
+</svg>

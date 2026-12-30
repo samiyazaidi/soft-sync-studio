@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sync Studio: logo options</title>
+<style>
+  body { margin: 0; padding: 28px; font-family: "DM Sans", Arial, sans-serif; background: #e9eef2; color: #002444; }
+  h1 { font-family: Georgia, serif; font-weight: 400; margin: 0 0 4px; font-size: 30px; }
+  p.lead { margin: 0 0 22px; font-size: 14px; color: #022340; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: #fffcfa; border: 1px solid #e5c9c6; border-radius: 16px; padding: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-around; gap: 10px; background: #f3f5f8; border-radius: 12px; padding: 14px 8px; }
+  .tab { display: flex; align-items: center; gap: 6px; background: #dfe3e8; border-radius: 8px 8px 0 0; padding: 6px 10px; font-size: 11px; }
+  .tab img { width: 16px; height: 16px; }
+  .navy { background: #061628; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
+  .cream { filter: brightness(0) invert(0.93); }
+  h2 { font-size: 15px; margin: 12px 0 2px; }
+  .card p { font-size: 12.5px; margin: 0; line-height: 1.5; color: #022340; }
+</style>
+</head>
+<body>
+<h1>Sync Studio: logo options</h1>
+<p class="lead">Each mark is shown large, at browser-tab size (16px), and as the wax seal on the envelope. The favicon and the seal would use the same mark.</p>
+<div class="grid" id="grid"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="seal-face"><circle cx="50" cy="50" r="33" /></clipPath>
+    <filter id="to-cream"><feColorMatrix type="matrix" values="0 0 0 0 0.957  0 0 0 0 0.918  0 0 0 0 0.847  0 0 0 1 0" /></filter>
+  </defs>
+</svg>
+
+<script>
+const options = [
+  { file: "s-monogram.svg", name: "Your original S", note: "Your SZ monogram with the Z removed: calligraphy S and sparkle.", mono: true },
+  { file: "bracket-s-1-stacked.svg", name: "1 · Stacked brackets", note: "A < on top and a > below, together forming an S." },
+  { file: "bracket-s-2-connected.svg", name: "2 · One bracket line", note: "One continuous line that zigzags into an S." },
+  { file: "bracket-s-3-calligraphy.svg", name: "3 · Calligraphy brackets", note: "Thick and thin strokes like a calligraphy pen, with ink-drop ends." },
+  { file: "bracket-s-4-calligraphy-split.svg", name: "4 · Calligraphy, two brackets", note: "Calligraphy strokes, with < and > kept as two pieces." },
+  { file: "bracket-s-5-two-tone.svg", name: "5 · Two-tone brackets", note: "Same as 1, with the lower bracket in the accent blue." },
+  { file: "bracket-s-6-pixel.svg", name: "6 · Pixel brackets", note: "The bracket S drawn in pixels: design meets code." },
+];
+const scallops = Array.from({ length: 14 }, (_, i) => {
+  const a = (i / 14) * Math.PI * 2;
+  return `<circle cx="${50 + Math.cos(a) * 36}" cy="${50 + Math.sin(a) * 36}" r="8" fill="#2a4069"/>`;
+}).join("");
+function seal(o) {
+  // Bracket marks: crop the tile's centre into the seal. Monogram: recolour to cream.
+  const face = o.mono
+    ? `<image href="${o.file}" x="22" y="22" width="56" height="56" filter="url(#to-cream)"/>`
+    : `<image href="${o.file}" x="12" y="12" width="76" height="76" clip-path="url(#seal-face)"/>`;
+  return `<svg viewBox="0 0 100 100" width="96" height="96" aria-label="Seal preview">
+    <rect width="100" height="100" rx="10" fill="#fbf6ea"/>${scallops}
+    <circle cx="50" cy="50" r="37" fill="#2a4069"/>
+    ${o.mono ? "" : '<circle cx="50" cy="50" r="33" fill="#061628"/>'}
+    ${face}
+    <circle cx="50" cy="50" r="31" fill="none" stroke="#41598c" stroke-width="1.4" stroke-dasharray="2 4"/>
+  </svg>`;
+}
+document.getElementById("grid").innerHTML = options.map((o) => `
+  <div class="card">
+    <div class="row">
+      ${o.mono
+        ? `<div class="navy" style="width:96px;height:96px"><img class="cream" src="${o.file}" width="84" height="84" alt=""></div>`
+        : `<img src="${o.file}" width="96" height="96" alt="">`}
+      ${seal(o)}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <div class="tab"><img src="${o.file}" alt="">Sync Studio</div>
+      ${o.mono ? `<div class="tab" style="background:#202124;color:#eee"><img class="cream" src="${o.file}" alt="">Dark tab</div>`
+               : `<div class="tab" style="background:#202124;color:#eee"><img src="${o.file}" alt="">Dark tab</div>`}
+    </div>
+    <h2>${o.name}</h2>
+    <p>${o.note}</p>
+  </div>`).join("");
+</script>
+</body>
+</html>
