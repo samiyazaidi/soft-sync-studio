@@ -263,17 +263,14 @@ export interface Project {
 }
 
 /**
- * Live covers for the three existing public URLs are generated on demand from those
- * exact pages using thum.io. They are screenshots of the supplied public pages, not
- * invented product screenshots. If the thumbnail service is blocked, ProjectPreview
- * falls back to a designed SVG cover (and Mantis also has an official-site image fallback).
- *
- * IoT Dashboard and Chatwave covers are original visuals stored under public/projects/.
+ * All cover images are stored in public/projects/ and served from this site, so
+ * visitors never connect to a third-party screenshot service (privacy).
+ * An empty coverImage shows the designed SVG cover instead. To add a real screenshot,
+ * save it in public/projects/ and point coverImage at it with localImage("file.png").
  * Link entries with href: null intentionally render as disabled icons until a public URL
  * is supplied. Do not expose private admin/login URLs.
  */
-const pageThumbnail = (url: string) =>
-  `https://image.thum.io/get/width/1400/crop/780/noanimate/${url}`;
+const localImage = (file: string) => `${import.meta.env.BASE_URL}projects/${file}`;
 
 const AZ_ENERGY_URL = "https://azenergystudio.com/";
 const MANTIS_APP_URL = "https://apps.apple.com/iq/app/mantis-gents-salon/id6761405280";
@@ -298,7 +295,7 @@ export const projects: Project[] = [
   "The mobile app allows customers to explore the salon, discover its services and browse available offers and packages. Its connected admin panel gives the salon a dynamic way to manage the information and offerings displayed in the app, update content and send notifications directly to customers.",
     stack: ["React Native", "Expo EAS", "NestJS", "MongoDB", "Firebase", "Next.js", "Tailwind CSS"],
     preview: "mobile",
-    coverImage: "/samiya-portfolio/projects/mantis-gents-salon.webp",
+    coverImage: `${import.meta.env.BASE_URL}projects/mantis-gents-salon.webp`,
     role: "Mobile app, backend integration, push notifications, and supporting admin panel development.",
    overview:
   "A complete digital solution for an operating gents salon in Abu Dhabi, combining a customer-facing mobile application with a centralized management system. The app keeps customers informed about the salon and its offerings, while the admin panel allows the business to maintain and update its digital presence independently.",
@@ -333,7 +330,7 @@ export const projects: Project[] = [
   "The website presents the company's identity, information and offerings through a polished public-facing experience. Its connected admin panel gives the company control over its website content, allowing the team to make updates and manage its online presence independently without relying on developers for routine changes.",
     stack: ["Next.js", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS"],
     preview: "energy",
-    coverImage: "/samiya-portfolio/projects/az-energy-studio.webp",
+    coverImage: `${import.meta.env.BASE_URL}projects/az-energy-studio.webp`,
     featured: true,
     role: "Full-stack development across the website, admin experience, API, database, and deployment workflow.",
     overview:
@@ -377,7 +374,7 @@ export const projects: Project[] = [
   "Stripe"
 ],
     preview: "drive",
-    coverImage: pageThumbnail(DRIVE_HUB_URL),
+    coverImage: localImage("drive-hub.png"),
     featured: true,
     role: "Mobile app and web experience development with shared backend/API integration.",
     overview:
@@ -421,7 +418,7 @@ export const projects: Project[] = [
   "The platform allows users to monitor connected environmental devices, view live readings from weather monitoring systems, flow meters and other equipment, and analyse data through interactive charts. Users can also download reports in PDF and CSV formats. Its reseller system includes customizable dashboards that can be branded and configured before being assigned to individual resellers, while a dedicated Super Admin panel manages users, devices, parameters and their display sequence." ,
     stack: ["React", "Node.js", "Express", "MySQL", "Tailwind CSS"],
     preview: "iot",
-    coverImage: "/samiya-portfolio/projects/iot-dashboard.webp",
+    coverImage: `${import.meta.env.BASE_URL}projects/iot-dashboard.webp`,
     featured: true,
     role: "Main reseller dashboard development, related frontend variants, and delivery workflow.",
     overview:
@@ -463,7 +460,7 @@ export const projects: Project[] = [
   "Chatwave was designed to bring college communication into one dedicated platform. Teachers and students can chat, create groups, share study materials and access relevant student details without having to exchange personal phone numbers or rely on private messaging applications for university communication.",
     stack: ["React", "Next.js", "PostgreSQL"],
     preview: "chatwave",
-    coverImage: "/samiya-portfolio/projects/chatwave.webp",
+    coverImage: `${import.meta.env.BASE_URL}projects/chatwave.webp`,
     role: "Academic project.",
     overview:
   "An internal communication platform designed around the needs of a college community. Chatwave brings teachers and students together in one shared digital environment, making academic communication and resource sharing easier while reducing the need to exchange personal contact numbers or use external private messaging apps.",
@@ -504,7 +501,8 @@ export const projects: Project[] = [
     "The website presents Noor Al Fikr's company profile, environmental monitoring products, engineering services and industry solutions. It also features integrated chat functionality, providing visitors with a convenient way to connect with the company.",
   stack: ["React"],
   preview: "energy",
-  coverImage: pageThumbnail(NOOR_AL_FIKR_URL),
+  // The automatic screenshot only caught the loading screen; add a real one here.
+  coverImage: "",
   role: "Frontend development, responsive UI implementation and chat integration.",
   overview:
     "A modern digital presence for Noor Al Fikr, bringing together its company information, environmental monitoring solutions, products and services in an accessible and responsive website.",
@@ -545,7 +543,8 @@ export const projects: Project[] = [
     "The website brings together CME's company profile, engineering capabilities, subsea and EPCI expertise, maintenance services and project experience through an engaging digital experience.",
   stack: ["React", "GSAP"],
   preview: "energy",
-  coverImage: pageThumbnail(CME_URL),
+  // cme.qa blocks automatic screenshots; add a real one here.
+  coverImage: "",
   role: "Frontend development, responsive UI and GSAP animation implementation.",
   overview:
     "A modern company website designed to showcase CME's engineering, trading and energy services, highlighting its industry expertise, capabilities, achievements and commitment to delivering reliable engineering solutions.",
@@ -586,7 +585,7 @@ export const projects: Project[] = [
     "Calibrix provides a flexible certificate generation solution, allowing users to customize certificate details and generate professionally designed PDF certificates.",
   stack: ["React", "Express", "MySQL", "React-to-PDF"],
   preview: "iot",
-  coverImage: pageThumbnail(CALIBRIX_URL),
+  coverImage: localImage("calibrix.png"),
   role: "Full-stack development, backend integration and PDF generation.",
   overview:
     "A certificate generation web application designed to simplify the creation of customized certificates. It combines a responsive React frontend with an Express backend and MySQL database, supporting personalized certificate creation and PDF output.",

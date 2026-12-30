@@ -96,10 +96,6 @@ export default function PrivacyPage() {
                 <strong className="text-text-primary">GitHub Pages</strong> hosts this website and, like any web host, may
                 keep basic technical logs such as IP addresses for security.
               </li>
-              <li>
-                <strong className="text-text-primary">thum.io</strong> provides some project preview images, so your browser
-                connects to their servers when those images load.
-              </li>
             </ul>
           </Section>
 
